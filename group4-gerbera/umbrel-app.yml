@@ -1,0 +1,44 @@
+manifestVersion: 1.1
+id: group4-gerbera
+name: Gerbera
+tagline: Stream your media over UPnP and DLNA
+icon: https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/artwork/logo.svg
+category: media
+version: "3.3.0"
+port: 49494
+description: >-
+  Gerbera is a free and open source UPnP media server that lets you stream your
+  digital media throughout your home network to UPnP and DLNA-compatible TVs,
+  audio players, phones, computers, and other devices.
+
+
+  Select a media library with the Umbrel folder picker. Gerbera receives
+  read-only access to that folder at /mnt/content, while its configuration and
+  media database stay in Umbrel-managed app storage.
+developer: Gerbera Project
+website: https://gerbera.io
+submitter: Group4
+repo: https://github.com/gerbera/gerbera
+support: https://github.com/gerbera/gerbera/issues
+gallery:
+  - https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/doc/_static/main-view.png
+  - https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/doc/_static/filesystem-view.png
+  - https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/doc/_static/database-view.png
+releaseNotes: >-
+  Initial Group4 package of Gerbera 3.3.0. This release adds cuesheet support
+  and experimental internal FFmpeg transcoding, and includes multiple database,
+  search, and web UI fixes from upstream.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+storage:
+  dataRoot: data
+folderAccess:
+  - id: media-library
+    name: Media Library
+    note: Select the music or media folder Gerbera should index. It is available inside Gerbera at /mnt/content with read-only access.
+    mounts:
+      - service: server
+        targetPath: /mnt/content
+        readOnly: true
