@@ -8,9 +8,20 @@ services:
     stop_grace_period: 30s
     network_mode: host
     hostname: "${DEVICE_HOSTNAME}"
+    command: ["gerbera", "--ip", "${APP_GROUP4_GERBERA_LAN_IP}", "--port", "14950", "--config", "/var/run/gerbera/config.xml"]
     environment:
-      IMAGE_PORT: "14949"
       PUID: "1000"
       PGID: "1000"
     volumes:
       - ${APP_DATA_DIR}/data:/var/run/gerbera
+
+  web:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    network_mode: host
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    read_only: true
+    restart: on-failure
+    volumes:
+      - ${APP_DATA_DIR}/Caddyfile:/etc/caddy/Caddyfile:ro

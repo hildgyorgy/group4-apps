@@ -1,0 +1,11 @@
+{
+	admin off
+	persist_config off
+}
+
+http://:14949 {
+	bind 127.0.0.1
+	reverse_proxy ${APP_GROUP4_GERBERA_LAN_IP}:14950 {
+		header_up Host {upstream_hostport}
+	}
+}

@@ -35,8 +35,8 @@ to another storage device through the app's Storage settings.
   umbrelOS 2.1.0-beta.2.
 - Gerbera uses host networking because SSDP/UPnP discovery depends on multicast
   traffic that does not work correctly through Docker's default bridge.
-- The web UI and media HTTP service use TCP `14949`, outside the range reserved
-  for Machines. SSDP uses UDP `1900`.
+- The Umbrel web link uses TCP `14949`. DLNA media uses TCP `14950`, and
+  SSDP uses UDP `1900`.
 - The selected media library is read-only. Gerbera metadata and its database
   remain writable only inside Umbrel-managed app data.
 
