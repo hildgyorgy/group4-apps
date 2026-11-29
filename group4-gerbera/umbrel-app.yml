@@ -4,8 +4,8 @@ name: Gerbera
 tagline: Stream your media over UPnP and DLNA
 icon: https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/artwork/logo.svg
 category: media
-version: "3.3.0"
-port: 49494
+version: "3.3.0-patch.1"
+port: 14949
 description: >-
   Gerbera is a free and open source UPnP media server that lets you stream your
   digital media throughout your home network to UPnP and DLNA-compatible TVs,
@@ -25,9 +25,8 @@ gallery:
   - https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/doc/_static/filesystem-view.png
   - https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/doc/_static/database-view.png
 releaseNotes: >-
-  Initial Group4 package of Gerbera 3.3.0. This release adds cuesheet support
-  and experimental internal FFmpeg transcoding, and includes multiple database,
-  search, and web UI fixes from upstream.
+  Fix installation on umbrelOS 2.1 by moving Gerbera's web and media HTTP
+  service to TCP port 14949, outside the range reserved for Machines.
 dependencies: []
 path: ""
 defaultUsername: ""

@@ -17,7 +17,8 @@ service at runtime. Do not add a device-specific host path to the Compose file.
 ## Networking
 
 Gerbera uses `network_mode: host` so SSDP multicast discovery works on the LAN.
-Its web UI listens on TCP `49494`, and UPnP discovery listens on UDP `1900`.
+The web UI and media HTTP service use TCP `14949`, outside the umbrelOS Machines
+range (`40000–49999`). UPnP discovery uses UDP `1900`.
 No Compose `ports` entries are used with host networking.
 
 ## First run

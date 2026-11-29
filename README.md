@@ -17,8 +17,7 @@ Add this repository's public GitHub URL in the umbrelOS App Store using
 **Community App Stores**. The store ID is `group4` and every app ID uses the
 `group4-` prefix.
 
-> The repository is not public yet if you are reading this from a local clone.
-> Publish it to GitHub before adding its URL to umbrelOS.
+Use [the Group4 repository URL](https://github.com/hildgyorgy/group4-apps).
 
 ## Gerbera storage setup
 
@@ -36,9 +35,8 @@ to another storage device through the app's Storage settings.
   umbrelOS 2.1.0-beta.2.
 - Gerbera uses host networking because SSDP/UPnP discovery depends on multicast
   traffic that does not work correctly through Docker's default bridge.
-- The web UI uses Gerbera's standard TCP port `49494`; SSDP uses UDP port
-  `1900`. The package does not publish additional ports or request privileged
-  access.
+- The web UI and media HTTP service use TCP `14949`, outside the range reserved
+  for Machines. SSDP uses UDP `1900`.
 - The selected media library is read-only. Gerbera metadata and its database
   remain writable only inside Umbrel-managed app data.
 

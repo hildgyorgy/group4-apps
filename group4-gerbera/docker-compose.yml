@@ -9,6 +9,7 @@ services:
     network_mode: host
     hostname: "${DEVICE_HOSTNAME}"
     environment:
+      IMAGE_PORT: "14949"
       PUID: "1000"
       PGID: "1000"
     volumes:
