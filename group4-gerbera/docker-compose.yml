@@ -3,15 +3,14 @@ version: "3.7"
 services:
   server:
     image: gerbera/gerbera:3.3.0@sha256:5f9803fed9e3b7a4c154acca892f173c806078cd6d97c7828ca661d3577c51a0
-    init: true
     restart: on-failure
     stop_grace_period: 30s
     network_mode: host
     hostname: "${DEVICE_HOSTNAME}"
     command: ["gerbera", "--ip", "${APP_GROUP4_GERBERA_LAN_IP}", "--port", "14950", "--config", "/var/run/gerbera/config.xml"]
     environment:
-      PUID: "1000"
-      PGID: "1000"
+      UID: "1000"
+      GID: "1000"
     volumes:
       - ${APP_DATA_DIR}/data:/var/run/gerbera
 

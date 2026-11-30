@@ -4,7 +4,7 @@ name: Gerbera
 tagline: Stream your media over UPnP and DLNA
 icon: https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/artwork/logo.png
 category: media
-version: "3.3.0-patch.3"
+version: "3.3.0-patch.4"
 port: 14949
 description: >-
   Gerbera is a free and open source UPnP media server that lets you stream your
@@ -25,7 +25,10 @@ gallery:
   - https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/doc/_static/filesystem-view.png
   - https://raw.githubusercontent.com/gerbera/gerbera/v3.3.0/doc/_static/database-view.png
 releaseNotes: >-
-  Use the full-size Gerbera flower logo as the Umbrel app icon.
+  Run Gerbera as UID/GID 1000 so it can read Umbrel's native Music folder.
+  Remove redundant container init to avoid starting Tini twice. Existing
+  configuration and media database remain in persistent app storage, and the
+  selected media library remains read-only.
 dependencies: []
 path: ""
 defaultUsername: ""

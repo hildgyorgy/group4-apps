@@ -13,6 +13,10 @@ image, pinned to its multi-platform image digest.
 The media mount is declared through `folderAccess` in `umbrel-app.yml`. umbrelOS
 resolves the folder selected by the user and adds the mount to the `server`
 service at runtime. Do not add a device-specific host path to the Compose file.
+The container runs as UID/GID 1000 through the upstream image's `UID` and `GID`
+environment variables, allowing access to Umbrel's native Music directory
+without changing its host permissions. The persistent app data mount is kept
+at the same path across updates so existing configuration and database survive.
 
 ## Networking
 
